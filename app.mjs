@@ -19,9 +19,9 @@ fn fan(n: Int, start: Point) -> List(Path) {
     Ridge(Point(140, 330), Point(420, 60), 260),
     Ridge(Point(150, -400), Point(150, -400), 140),
   ]
-  // The slider sets how far apart in height the contour lines are. Every fifth
-  // line is bolder, as on real topographic maps.
-  let map = mountains(hills, Contours(10 + shape_slider / 2), True)
+  // The slider spaces out the lines: hachure strokes here, or contour lines if
+  // you switch Hachures to Contours.
+  let map = mountains(hills, Hachures(8 + shape_slider / 3), True)
   // Add the road last, so it draws in after the mountains.
   list.append(map, drape(hills, road(), True))
 }
